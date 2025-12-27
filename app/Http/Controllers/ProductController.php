@@ -18,6 +18,8 @@ class ProductController extends Controller
     // --- Post /api/products
     public function createProduct(Request $request)
     {
+        abort_unless(auth()->user()->can('products.create'), 403);
+        
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
@@ -40,6 +42,8 @@ class ProductController extends Controller
     // --- Patch /api/products/{productId}
     public function updateProduct(Request $request, $productId)
     {
+        abort_unless(auth()->user()->can('products.update'), 403);
+        
         $product = Product::findOrFail($productId);
         
         $validated = $request->validate([
@@ -57,6 +61,8 @@ class ProductController extends Controller
     // --- Delete /api/products/{productId}
     public function deleteProduct($productId)
     {
+        abort_unless(auth()->user()->can('products.delete'), 403);
+        
         $product = Product::findOrFail($productId);
         $product->delete();
         return response()->json(null, 204);

@@ -17,6 +17,8 @@ class CategoryController extends Controller
     // --- Post /api/categories
     public function createCategory(Request $request)
     {
+        abort_unless(auth()->user()->can('categories.create'), 403);
+        
         $validated = $request->validate([
             'name' => 'required|string|max:255'
         ]);
@@ -35,6 +37,8 @@ class CategoryController extends Controller
     // --- Patch /api/categories/{categoryId}
     public function updateCategory(Request $request, $categoryId)
     {
+        abort_unless(auth()->user()->can('categories.update'), 403);
+        
         $category = Category::findOrFail($categoryId);
         
         $validated = $request->validate([
@@ -48,6 +52,8 @@ class CategoryController extends Controller
     // --- Delete /api/categories/{categoryId}
     public function deleteCategory($categoryId)
     {
+        abort_unless(auth()->user()->can('categories.delete'), 403);
+        
         $category = Category::findOrFail($categoryId);
         $category->delete();
         return response()->json(null, 204);
